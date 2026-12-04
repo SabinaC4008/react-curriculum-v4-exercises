@@ -30,6 +30,10 @@ export function getPosts() {
   // You may delete this comment once you've finished the implementation.
   // eslint-disable-next-line no-unused-vars
   const url = POSTS_ENDPOINT;
+  const data = helper(url);
+  console.log(data);
+
+  return data;
 }
 
 /**
@@ -51,4 +55,10 @@ export function getSinglePost(postId) {
   // You may delete this comment once you've finished the implementation.
   // eslint-disable-next-line no-unused-vars
   const url = `${POSTS_ENDPOINT}${postId}`;
+}
+
+async function helper(url) {
+  const response = await fetch(url);
+  const result = await response.json();
+  return result;
 }

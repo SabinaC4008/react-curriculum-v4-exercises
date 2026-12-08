@@ -97,7 +97,14 @@ export function surveyReducer(state, action) {
     case 'UPDATE_QUESTION_TEXT':
       // TODO: Implement this action
       console.log('TODO: Implement UPDATE_QUESTION_TEXT action');
-      return state;
+      return {
+        ...state,
+        questions: state.questions.map((question) =>
+          question.id === action.payload.questionId
+            ? { ...question, question: action.payload.newText }
+            : question
+        ),
+      };
 
     case 'DELETE_QUESTION':
       // TODO: Implement this action
